@@ -1,0 +1,64 @@
+import random
+
+def read_temperature():
+    # Simulate reading from a temperature sensor
+    return round(random.uniform(15.0, 25.0), 2)
+
+desired_temperature = 22.0  # Desired room temperature in Celsius
+mode = "heat"  # Can be "heat" or "cool"
+
+def control_hvac(current_temp, desired_temp, mode):
+    if mode == "heat":
+        if current_temp < desired_temp:
+            return "Heating On"
+        else:
+            return "Heating Off"
+    elif mode == "cool":
+        if current_temp > desired_temp:
+            return "Cooling On"
+        else:
+            return "Cooling Off"
+    else:
+        return "Invalid mode"
+
+# Example usage
+current_temp = read_temperature()
+hvac_status = control_hvac(current_temp, desired_temperature, mode)
+
+print(f"Current Temperature: {current_temp}°C")
+print(f"HVAC Status: {hvac_status}")
+
+import time
+
+def adjust_temperature_based_on_time(current_hour):
+    if 6 <= current_hour < 9:
+        return 21.0  # Morning temperature
+    elif 9 <= current_hour < 18:
+        return 24.0  # Daytime temperature
+    elif 18 <= current_hour < 22:
+        return 22.0  # Evening temperature
+    else:
+        return 20.0  # Night temperature
+
+current_hour = time.localtime().tm_hour
+desired_temperature = adjust_temperature_based_on_time(current_hour)
+
+print(f"Adjusted Desired Temperature: {desired_temperature}°C")
+
+def run_thermostat():
+    while True:
+        current_temp = read_temperature()
+        current_hour = time.localtime().tm_hour
+        desired_temperature = adjust_temperature_based_on_time(current_hour)
+        hvac_status = control_hvac(current_temp, desired_temperature, mode)
+        
+        print(f"Time: {current_hour}:00")
+        print(f"Current Temperature: {current_temp}°C")
+        print(f"Desired Temperature: {desired_temperature}°C")
+        print(f"HVAC Status: {hvac_status}")
+        print("-----")
+        
+        time.sleep(30)  # Wait for 60 seconds before the next reading
+
+# Run the thermostat system
+run_thermostat()
